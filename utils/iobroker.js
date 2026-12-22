@@ -15,6 +15,18 @@ function extractRepoUrl(readmeUrl) {
     return readmeUrl.substring(0, index);
 }
 
+function getWorkflowInfo(ioPackageUrl) {
+    // "https://raw.githubusercontent.com/klein0r/ioBroker.trashschedule/master/io-package.json"
+    const [owner, repo, ...branchParts] = new URL(ioPackageUrl).pathname.split('/').slice(1, -1);
+    const branch = encodeURIComponent(branchParts.join('/').replace(/^refs\/heads\//, ''));
+    const workflowFile = 'test-and-release.yml';
+
+    return {
+        badge: `https://img.shields.io/github/actions/workflow/status/${owner}/${repo}/${workflowFile}?branch=${branch}&logo=github&style=flat-square`,
+        url: `https://github.com/${owner}/${repo}/actions/workflows/${workflowFile}`,
+    };
+}
+
 function getFirstLineVersion(data) {
     if (!data) {
         return 'n/a';
@@ -68,6 +80,7 @@ async function collectAdapterInformation(adapterSlug, adapterData, gitHubUsernam
         title: ioPackageData?.common?.titleLang?.en ?? ioPackageData?.common?.title,
         icon: ioPackageData?.common.extIcon,
         url: extractRepoUrl(ioPackageData?.common?.readme),
+        workflow: getWorkflowInfo(ioPackageUrl),
         installations: adapterStats?.total ?? '-',
         version: {
             beta: betaVersion,
