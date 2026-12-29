@@ -5,6 +5,7 @@ const iobForumUtils = require('./utils/forum-iobroker');
 const forumCommunitySmarthomeUtils = require('./utils/forum-communitysmarthome');
 const iobrokerUtils = require('./utils/iobroker');
 const gitHubUtils = require('./utils/github');
+const blogUtils = require('./utils/blog');
 const templateUtils = require('./utils/template');
 
 const forumUsernameIoBroker = 'haus-automatisierung';
@@ -115,6 +116,10 @@ async function updateReadme() {
             topics: communitySmarthomeForumData.user_summary.topic_count,
         },
     };
+
+    // Blog
+    templateData.blogPosts = await blogUtils.getLatestPosts(5);
+    templateData.hasBlogPosts = templateData.blogPosts.length > 0;
 
     const betaRepos = await httpUtils.getData('https://download.iobroker.net/sources-dist-latest.json');
 

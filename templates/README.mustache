@@ -2,22 +2,40 @@
   <img alt="GitHub followers" src="https://img.shields.io/github/followers/klein0r?logo=github&style=flat-square"> <img alt="GitHub User's stars" src="https://img.shields.io/github/stars/klein0r?affiliations=OWNER&logo=github&style=flat-square">
 </p>
 
-My name is **Matthias Kleine**.
+# Hi, I'm Matthias 👋
 
-Self-employed trainer and software developer based in Paderborn, 🇩🇪 Germany.
+Self-employed software developer and trainer from Paderborn, 🇩🇪 Germany, and founder of [haus-automatisierung.com](https://haus-automatisierung.com/).
 
-💬 Ask me about **Smart Home** and **Building automation** with KNX, Home Assistant, ioBroker, Node-RED, ...
+I connect things that were never meant to talk to each other, then teach others how to do the same. Mostly smart home and building automation with KNX, ioBroker, Home Assistant and Node-RED.
 
-## Forums
+## What I work on
 
-- Community-Smarthome: {{forums.communitySmarthome.posts}} posts ({{forums.communitySmarthome.postsLastMonth}} last month, {{forums.communitySmarthome.postsThisMonth}} this month), {{forums.communitySmarthome.topics}} topics
-- ioBroker: {{forums.ioBroker.posts}} posts ({{forums.ioBroker.postsLastMonth}} last month, {{forums.ioBroker.postsThisMonth}} this month), {{forums.ioBroker.topics}} topics - [follow me](https://forum.iobroker.net/user/{{forums.ioBroker.slug}})
+- **ioBroker**: I maintain {{adapters.length}} adapters of my own and contribute to others, including the [Script Engine](https://github.com/ioBroker/ioBroker.javascript) and [Shelly](https://github.com/iobroker-community-adapters/ioBroker.shelly)
+- **Home Assistant**: [ioBroker as an app](https://github.com/klein0r/ha-app-iobroker) and an [integration for legacy ekey devices](https://github.com/klein0r/ha-ekeylegacy)
+- **Hardware**: PCB designs such as WS2812 LED controllers for [WiFi](https://github.com/klein0r/pcb-ws2812-wifi-controller) and [Ethernet](https://github.com/klein0r/pcb-ws2812-ethernet-controller), or a [TTL reader adapter](https://github.com/klein0r/pcb-ttl-ftdi-esp-adapter)
 
-## ioBroker
+{{#hasBlogPosts}}
+## Latest blog posts (in German)
 
-[Adapter list](https://github.com/klein0r/klein0r/blob/main/iobroker-adapters.md)
+{{#blogPosts}}
+- [{{{title}}}]({{{url}}}) - {{date}}
+{{/blogPosts}}
 
-### Adapter list (my adapters)
+[More posts](https://haus-automatisierung.com/blog/)
+
+{{/hasBlogPosts}}
+## Get in touch
+
+- 🐛 Bug or feature request? Please open an issue in the repository concerned
+- 💬 Questions about ioBroker? Find me in the [ioBroker forum](https://forum.iobroker.net/user/{{forums.ioBroker.slug}}) ({{forums.ioBroker.posts}} posts so far)
+- 🎓 Want to learn it properly? Have a look at my [ioBroker course](https://haus-automatisierung.com/iobroker-kurs/?refid=github-profile) (in German)
+
+## ioBroker adapters
+
+Versions, dependencies and more: [detailed adapter list](https://github.com/klein0r/klein0r/blob/main/iobroker-adapters.md)
+
+<details>
+<summary><strong>My adapters ({{adapters.length}})</strong></summary>
 
 | | Adapter | Beta-Version | Stable-Version | Installations | Issues | Status |
 |-|---------|--------------|----------------|--------------:|-------:|--------|
@@ -25,12 +43,17 @@ Self-employed trainer and software developer based in Paderborn, 🇩🇪 German
 | <img src="{{{icon}}}" alt="{{title}}" width="25" /> | [{{title}}]({{{url}}}) | {{version.beta}}<br />{{version.betaAge}} days ago<br />{{version.betaInstallations}} users | **{{version.stable}}**<br />{{version.stableInstallations}} users | {{installations}} | [{{issues}}]({{{url}}}/issues) | [![GitHub Workflow Status]({{{workflow.badge}}})]({{{workflow.url}}}) |
 {{/adapters}}
 
-### Adapter list (heavy contribution)
+</details>
+
+<details>
+<summary><strong>Heavy contribution ({{adaptersContrib.length}})</strong></summary>
 
 | | Adapter | Beta-Version | Stable-Version | Installations | Issues | Status |
 |-|---------|--------------|----------------|--------------:|-------:|--------|
 {{#adaptersContrib}}
 | <img src="{{{icon}}}" alt="{{title}}" width="25" /> | [{{title}}]({{{url}}}) | {{version.beta}}<br />{{version.betaAge}} days ago<br />{{version.betaInstallations}} users | **{{version.stable}}**<br />{{version.stableInstallations}} users | {{installations}} | [{{issues}}]({{{url}}}/issues) | [![GitHub Workflow Status]({{{workflow.badge}}})]({{{workflow.url}}}) |
 {{/adaptersContrib}}
+
+</details>
 
 [![ioBroker Master Kurs](https://haus-automatisierung.com/images/ads/ioBroker-Kurs.png?2026)](https://haus-automatisierung.com/iobroker-kurs/?refid=github-profile)
